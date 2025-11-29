@@ -124,5 +124,11 @@
         android:text="@string/already_have_an_account_login"
         android:textColor="@color/purple_accent"
         android:textSize="16sp"/>
+    <ProgressBar
+        android:id="@+id/loadingBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:visibility="gone" />
 
 </RelativeLayout>

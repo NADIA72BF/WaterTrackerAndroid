@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "712766613558",
+    "project_id": "watertracker-be333",
+    "storage_bucket": "watertracker-be333.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:712766613558:android:1e8b32b8ae47faf5729097",
+        "android_client_info": {
+          "package_name": "com.example.waterreminder"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDZQsFZ6PDoRAOCIRMYugIUGA2CMc6WbhQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

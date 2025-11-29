@@ -8,6 +8,15 @@
     android:padding="24dp"
     tools:context=".MainActivity">
 
+    <!-- Loading Bar - Shows during data fetch -->
+    <ProgressBar
+        android:id="@+id/loadingBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:visibility="gone" />
+
+    <!-- Greeting Text -->
     <TextView
         android:id="@+id/greeting"
         android:layout_width="wrap_content"
@@ -20,6 +29,7 @@
         android:textSize="32sp"
         android:textStyle="bold" />
 
+    <!-- Current Consumption Display -->
     <TextView
         android:id="@+id/consumedAmount"
         android:layout_width="wrap_content"
@@ -27,22 +37,37 @@
         android:layout_below="@id/greeting"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="8dp"
-        android:text="Today's consumption: 0 ml"
+        android:text="Today: 0 ml"
         android:textColor="@color/dark_text_hint"
-        android:textSize="16sp" />
+        android:textSize="18sp"
+        android:textStyle="bold" />
 
+    <!-- Daily Goal Display -->
+    <TextView
+        android:id="@+id/goalAmount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/consumedAmount"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="4dp"
+        android:text="Goal: 2000 ml"
+        android:textColor="@color/dark_text_hint"
+        android:textSize="14sp" />
+
+    <!-- Progress Bar -->
     <ProgressBar
         android:id="@+id/waterProgress"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
         android:layout_height="30dp"
-        android:layout_below="@id/consumedAmount"
-        android:layout_marginTop="32dp"
+        android:layout_below="@id/goalAmount"
+        android:layout_marginTop="24dp"
         android:max="2000"
         android:progress="0"
         android:progressBackgroundTint="@color/dark_surface"
         android:progressTint="@color/purple_accent" />
 
+    <!-- Add Water Buttons -->
     <LinearLayout
         android:id="@+id/addButtonsLayout"
         android:layout_width="match_parent"
@@ -75,30 +100,94 @@
             app:cornerRadius="16dp" />
     </LinearLayout>
 
+    <!-- Reset Button -->
+    <Button
+        android:id="@+id/resetBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/addButtonsLayout"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="@color/dark_surface"
+        android:text="Reset Today"
+        android:textColor="@color/dark_text_hint"
+        app:cornerRadius="12dp" />
+
+    <!-- Action Buttons Grid -->
     <LinearLayout
+        android:id="@+id/actionButtonsLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:gravity="center_horizontal"
-        android:orientation="horizontal">
+        android:layout_below="@id/resetBtn"
+        android:layout_marginTop="32dp"
+        android:orientation="vertical"
+        android:gravity="center">
 
-        <Button
-            android:id="@+id/historyBtn"
-            style="@style/Widget.AppCompat.Button.Borderless"
-            android:layout_width="wrap_content"
+        <!-- First Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
-            android:text="History"
-            android:textColor="@color/purple_accent" />
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="8dp">
 
-        <Button
-            android:id="@+id/profileBtn"
-            style="@style/Widget.AppCompat.Button.Borderless"
-            android:layout_width="wrap_content"
+            <Button
+                android:id="@+id/historyBtn"
+                style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="History"
+                android:textColor="@color/purple_accent"
+                android:drawableTop="@android:drawable/ic_menu_recent_history"
+                android:drawableTint="@color/purple_accent" />
+
+            <Button
+                android:id="@+id/profileBtn"
+                style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:text="Profile"
+                android:textColor="@color/purple_accent"
+                android:drawableTop="@android:drawable/ic_menu_myplaces"
+                android:drawableTint="@color/purple_accent" />
+        </LinearLayout>
+
+        <!-- Second Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:text="Profile"
-            android:textColor="@color/purple_accent" />
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="8dp">
+
+            <Button
+                android:id="@+id/adviceBtn"
+                style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="Health Tips"
+                android:textColor="@color/purple_accent"
+                android:drawableTop="@android:drawable/ic_dialog_info"
+                android:drawableTint="@color/purple_accent" />
+
+            <Button
+                android:id="@+id/notificationBtn"
+                style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:text="Notifications"
+                android:textColor="@color/purple_accent"
+                android:drawableTop="@android:drawable/ic_menu_manage"
+                android:drawableTint="@color/purple_accent" />
+        </LinearLayout>
     </LinearLayout>
 
 </RelativeLayout>
